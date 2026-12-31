@@ -60,6 +60,20 @@ describe("writeDraft", () => {
     expect(onWait.mock.calls.flat()).toEqual([false, true, false]);
   });
 
+  it("says so at once when the day's free drafts are used up", async () => {
+    const message = "Free limit reached: 30 replies a day per network.";
+    const fetch = vi
+      .fn()
+      .mockImplementation(async () => answer(402, { error: { message } }));
+    vi.stubGlobal("fetch", fetch);
+    const result = writeDraft("email", "notes", {
+      signal: new AbortController().signal,
+      onWait: () => {},
+    });
+    await expect(result).rejects.toThrow("30 free drafts");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
   it("stops while it waits", async () => {
     vi.stubGlobal(
       "fetch",

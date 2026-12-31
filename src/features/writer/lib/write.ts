@@ -1,6 +1,6 @@
 import { buildPrompt, type WritingType } from "./prompt";
 
-/** Free and without a key: one reply every 45 seconds per network. */
+/** Free and without a key: one reply every 45 seconds and 30 a day per network. */
 const ENDPOINT = "https://text.pollinations.ai/openai";
 const MAX_TRIES = 12;
 const MAX_WAIT = 60;
@@ -9,6 +9,11 @@ type Reply = {
   choices?: { message?: { content?: string } }[];
   error?: { message?: string };
 };
+
+/** True once this network has used all its free replies for the day. */
+export function isDailyLimit(message = ""): boolean {
+  return /\ba day\b|\bdaily\b/i.test(message);
+}
 
 /** Seconds to wait when the service is full, or null for any other answer. */
 export function waitFor(status: number, message = ""): number | null {
@@ -75,6 +80,11 @@ export async function writeDraft(
     const draft = tidy(reply.choices?.[0]?.message?.content ?? "");
     if (response.ok && draft) return draft;
 
+    if (isDailyLimit(reply.error?.message)) {
+      throw new Error(
+        "Your network has used today's 30 free drafts. Copy the prompt into ChatGPT, Claude or Gemini, or come back tomorrow.",
+      );
+    }
     const seconds = response.ok
       ? 5
       : waitFor(response.status, reply.error?.message);
