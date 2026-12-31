@@ -12,7 +12,7 @@ export function SiteFooter() {
         </div>
         <a
           href={site.repo}
-          className="underline underline-offset-4 hover:text-foreground"
+          className="underline underline-offset-4 hover:text-foreground max-lg:py-3"
         >
           Source on GitHub
         </a>

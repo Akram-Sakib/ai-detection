@@ -38,7 +38,7 @@ export function CheckProgress({
 }) {
   const { title, detail, share } = describe(progress);
   return (
-    <div className="p-6">
+    <div className="p-4 sm:p-6">
       <p className="font-semibold" role="status">
         {title}
       </p>

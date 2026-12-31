@@ -12,7 +12,7 @@ export function StartPanel({
   onSample: (text: string) => void;
 }) {
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6 p-4 sm:p-6">
       <section>
         <h2 className="font-semibold">Try a sample</h2>
         <p className="mt-1 text-sm text-muted-foreground">

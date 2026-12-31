@@ -40,11 +40,11 @@ export function ReportPanel({
   const shares = bandShares(report.sentences);
   return (
     <div className="divide-y">
-      <section className="p-6">
+      <section className="p-4 sm:p-6">
         <h2 className="text-sm font-medium text-muted-foreground">
           AI likelihood
         </h2>
-        <p className="mt-1 flex items-baseline gap-3">
+        <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
           <span className="text-6xl font-semibold tracking-tight tabular-nums">
             {toPercent(report.score)}%
           </span>
@@ -62,7 +62,7 @@ export function ReportPanel({
         )}
       </section>
 
-      <section className="p-6">
+      <section className="p-4 sm:p-6">
         <h2 className="font-semibold">Passage by passage</h2>
         <TextStrip sentences={report.sentences} className="mt-3 h-6" />
         <dl className="mt-3 space-y-1.5 text-sm">
@@ -85,7 +85,7 @@ export function ReportPanel({
         </p>
       </section>
 
-      <section className="p-6">
+      <section className="p-4 sm:p-6">
         <h2 className="font-semibold">Writing patterns</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {report.signals.length > 0
@@ -122,7 +122,7 @@ export function ReportPanel({
         </ul>
       </section>
 
-      <section className="flex flex-wrap gap-2 p-6 print:hidden">
+      <section className="flex flex-wrap gap-2 p-4 sm:p-6 print:hidden">
         <CopyButton text={summarise(report, type)} label="Copy report" />
         <Button variant="outline" size="sm" onClick={() => window.print()}>
           <Printer /> Print or save PDF

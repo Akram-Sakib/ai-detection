@@ -21,16 +21,18 @@ export function SiteHeader() {
   const pathname = usePathname();
   return (
     <header className="border-b bg-card print:hidden">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 pt-2 sm:h-16 sm:flex-nowrap sm:px-6 sm:pt-0">
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="flex h-11 items-center gap-2.5 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <LogoMark className="size-8" />
-          <span className="hidden text-lg sm:inline">{site.name}</span>
-          <span className="sr-only sm:hidden">{site.name}</span>
+          <span className="text-lg">{site.name}</span>
         </Link>
-        <nav aria-label="Main" className="flex flex-1 sm:gap-1">
+        <nav
+          aria-label="Main"
+          className="order-last flex w-full gap-1 py-2 sm:order-none sm:w-auto sm:flex-1 sm:py-0"
+        >
           {links.map(({ href, label }) => {
             const current = bare(pathname) === bare(href);
             return (
@@ -39,7 +41,7 @@ export function SiteHeader() {
                 href={href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-3",
+                  "flex h-11 flex-auto items-center justify-center rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex-none sm:px-3 lg:h-9",
                   current && "bg-muted text-foreground",
                 )}
               >

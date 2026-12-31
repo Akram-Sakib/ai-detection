@@ -84,15 +84,19 @@ export function Guide({ skill }: { skill: string }) {
       <Section title="How often it was right">
         <p>We ran it on 522 English texts whose authors are known.</p>
         <div className="overflow-x-auto rounded-xl border bg-card">
-          <table className="w-full min-w-lg text-sm">
+          <table className="w-full text-sm">
             <thead className="border-b text-left text-muted-foreground">
               <tr>
-                <th className="px-4 py-3 font-medium">Texts</th>
-                <th className="px-4 py-3 text-right font-medium">Likely AI</th>
-                <th className="px-4 py-3 text-right font-medium">
+                <th className="px-2 py-3 font-medium first:pl-4 last:pr-4 sm:px-4">
+                  Texts
+                </th>
+                <th className="px-2 py-3 text-right font-medium first:pl-4 last:pr-4 sm:px-4">
+                  Likely AI
+                </th>
+                <th className="px-2 py-3 text-right font-medium first:pl-4 last:pr-4 sm:px-4">
                   Can&apos;t tell
                 </th>
-                <th className="px-4 py-3 text-right font-medium">
+                <th className="px-2 py-3 text-right font-medium first:pl-4 last:pr-4 sm:px-4">
                   Likely human
                 </th>
               </tr>
@@ -100,12 +104,18 @@ export function Guide({ skill }: { skill: string }) {
             <tbody className="divide-y tabular-nums">
               {results.map((row) => (
                 <tr key={row.set}>
-                  <td className="px-4 py-3">
+                  <td className="px-2 py-3 first:pl-4 last:pr-4 sm:px-4">
                     {row.set} ({row.texts})
                   </td>
-                  <td className="px-4 py-3 text-right">{row.ai}</td>
-                  <td className="px-4 py-3 text-right">{row.unclear}</td>
-                  <td className="px-4 py-3 text-right">{row.human}</td>
+                  <td className="px-2 py-3 text-right first:pl-4 last:pr-4 sm:px-4">
+                    {row.ai}
+                  </td>
+                  <td className="px-2 py-3 text-right first:pl-4 last:pr-4 sm:px-4">
+                    {row.unclear}
+                  </td>
+                  <td className="px-2 py-3 text-right first:pl-4 last:pr-4 sm:px-4">
+                    {row.human}
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -36,9 +36,23 @@ export function Checker() {
   const fileInput = useRef<HTMLInputElement>(null);
   const textArea = useRef<HTMLTextAreaElement>(null);
   const resultPanel = useRef<HTMLElement>(null);
+  const markedText = useRef<HTMLDivElement>(null);
 
   // Leaving the page ends the check, so it can't write over a later draft.
   useEffect(() => cancelCheck, []);
+
+  // On a phone the panel can be off screen when the check starts.
+  useEffect(() => {
+    if (running) resultPanel.current?.scrollIntoView({ block: "nearest" });
+  }, [running]);
+
+  // On a phone the text sits below the report, so bring the marked words up.
+  useEffect(() => {
+    if (!activeSignal) return;
+    markedText.current
+      ?.querySelector("mark")
+      ?.scrollIntoView({ block: "nearest" });
+  }, [activeSignal]);
 
   const clearMarks = () => {
     setSelected(null);
@@ -61,8 +75,6 @@ export function Checker() {
     clearMarks();
     setProgress(null);
     setRunning(true);
-    // On a phone the panel sits below the text, out of sight.
-    resultPanel.current?.scrollIntoView({ block: "nearest" });
     try {
       const result = await checkText(text, type, setProgress);
       setReport(result);
@@ -141,6 +153,7 @@ export function Checker() {
           <Button
             variant="ghost"
             size="sm"
+            className="max-sm:w-full max-sm:border-input"
             disabled={running}
             onClick={() => fileInput.current?.click()}
           >
@@ -149,7 +162,10 @@ export function Checker() {
         </div>
 
         {report ? (
-          <div className="min-h-96 px-5 py-6 sm:px-8 print:min-h-0 print:p-0">
+          <div
+            ref={markedText}
+            className="px-4 py-5 sm:min-h-96 sm:px-8 sm:py-6 print:min-h-0 print:p-0"
+          >
             <MarkedText
               text={text}
               sentences={report.sentences}
@@ -174,7 +190,7 @@ export function Checker() {
             aria-invalid={problem ? true : undefined}
             aria-describedby="checker-status"
             placeholder={textTypes[type].placeholder}
-            className="block field-sizing-content min-h-96 w-full resize-none bg-transparent px-5 py-6 font-serif text-lg leading-loose outline-none placeholder:text-muted-foreground read-only:opacity-70 sm:px-8"
+            className="block field-sizing-content min-h-72 w-full resize-none bg-transparent px-4 py-5 font-serif text-lg leading-loose outline-none placeholder:text-muted-foreground read-only:opacity-70 sm:min-h-96 sm:px-8 sm:py-6"
           />
         )}
 
@@ -222,7 +238,11 @@ export function Checker() {
       <aside
         ref={resultPanel}
         aria-label="Result"
-        className="rounded-xl border bg-card print:mt-8 print:border-0"
+        className={cn(
+          "scroll-my-4 rounded-xl border bg-card print:mt-8 print:border-0",
+          // On one column, the result is what they came for, so it goes first.
+          (running || report) && "max-lg:order-first",
+        )}
       >
         {running ? (
           <CheckProgress progress={progress} onCancel={cancelCheck} />

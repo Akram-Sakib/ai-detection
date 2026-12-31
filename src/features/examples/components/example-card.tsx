@@ -30,7 +30,7 @@ export function ExampleCard({
   };
 
   return (
-    <li className="rounded-xl border bg-card p-5">
+    <li className="rounded-xl border bg-card p-4 sm:p-5">
       <h3 className="font-semibold">{title}</h3>
       <p className="mt-0.5 text-sm text-muted-foreground">
         {href ? (
