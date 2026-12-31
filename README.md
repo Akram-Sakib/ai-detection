@@ -36,6 +36,8 @@ Tellmark checks an email, cover letter, research paper or article for signs of A
 
 The Write page sends your notes and a [prompt](src/features/writer/lib/prompt.ts) to [Pollinations](https://pollinations.ai), a free outside service, so leave out anything private. The prompt keeps your own words and facts, and bans padding and stock phrases. The service allows one draft every 45 seconds and 30 a day per network. After that, copy the prompt into any other chatbot.
 
+Test drafts scored 0 to 13% AI in QuillBot and 0% in Paperpal, but 100% in Winston AI. [docs/detectors.md](docs/detectors.md) has every result with screenshots.
+
 ## How accurate it is
 
 **A score is an estimate, never proof of who wrote a text.** These are the results on texts whose authors are known:
