@@ -9,12 +9,12 @@ export const writingTypes: Record<
   email: {
     label: "Email",
     piece: "an email",
-    shape: `Write 110 to 160 words.
-- Subject line and greeting.
-- Paragraph 1: what is being asked, and the reason, in two sentences.
-- Paragraph 2: the details from the notes and what each one means for the reader, in three or four sentences.
-- Paragraph 3: the fallback or the open question, and which outcome the writer would prefer and why, in two or three sentences.
-- One plain closing line, then the name on its own line.`,
+    shape: `Write 90 to 120 words. Say each fact once and never repeat the request.
+- A plain subject line and a greeting.
+- Paragraph 1: what the writer will miss, need or want, and why, in two sentences.
+- Paragraph 2: the rest of the notes, in three or four sentences.
+- Paragraph 3: the question itself, and which answer the writer would prefer, in one or two sentences.
+- The name on its own line. No thanks in advance and no "please let me know".`,
     placeholder:
       "To my teacher, Mr. Rahman. I will miss Monday's chemistry lab because my sister is getting married in Sylhet. We leave Saturday night and I'm back on Wednesday. Can I do it with the Thursday group? I've finished the pre-lab sheet, but I'm not sure about question 4. If Thursday is full, I can come on Sunday. From Akram.",
   },
