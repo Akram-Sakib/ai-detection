@@ -10,6 +10,21 @@ export function countWords(text: string): number {
   return text.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
 }
 
+/** A line this long that stops mid-sentence was broken to fit a page width. */
+const WRAPPED_LINE = 60;
+
+/** Whether the text up to `end` stops at a line break inside a sentence. */
+function isWrapped(text: string, end: number): boolean {
+  if (text[end - 1] !== "\n") return false;
+  const line = text.slice(text.lastIndexOf("\n", end - 2) + 1, end).trimEnd();
+  if (line === "" || /[.!?:;…]["'”’)\]]*$/.test(line)) return false;
+  const next = text.slice(end, end + 1);
+  return (
+    /\p{Ll}/u.test(next) ||
+    (line.length >= WRAPPED_LINE && /[\p{L}\p{N}("“]/u.test(next))
+  );
+}
+
 /** Sentences as trimmed ranges, so the text can be rebuilt around them. */
 export function splitSentences(text: string): Range[] {
   const ranges: Range[] = [];
@@ -19,7 +34,10 @@ export function splitSentences(text: string): Range[] {
     const start: number = openStart ?? index;
     const end = index + segment.length;
     const joined = text.slice(start, end);
-    if (ABBREVIATION.test(joined) && !/\n\s*$/.test(joined)) {
+    if (
+      isWrapped(text, end) ||
+      (ABBREVIATION.test(joined) && !/\n\s*$/.test(joined))
+    ) {
       openStart = start;
       continue;
     }

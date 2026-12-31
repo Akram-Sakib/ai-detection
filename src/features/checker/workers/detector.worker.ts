@@ -2,10 +2,10 @@ import { Tokenizer } from "@huggingface/tokenizers";
 import * as ort from "onnxruntime-web/wasm";
 
 import { type WorkerRequest, type WorkerResponse } from "../lib/protocol";
+import { tokenWindows } from "../lib/token-windows";
 
-/** Change this when the model files change, so browsers fetch the new ones. */
+/** Change this with the model or onnxruntime-web, so browsers fetch the new files. */
 const CACHE = "tellmark-model-ettin-68m-d7201298";
-const MAX_TOKENS = 512;
 
 type Detector = { tokenizer: Tokenizer; session: ort.InferenceSession };
 type Post = (message: WorkerResponse) => void;
@@ -72,11 +72,17 @@ async function load(baseUrl: string, id: number, post: Post) {
 }
 
 async function score({ tokenizer, session }: Detector, text: string) {
-  let ids: number[] = Array.from(tokenizer.encode(text).ids);
-  if (ids.length > MAX_TOKENS) {
-    // Keep the closing [SEP] token the model expects.
-    ids = [...ids.slice(0, MAX_TOKENS - 1), ids.at(-1)!];
+  const windows = tokenWindows(Array.from(tokenizer.encode(text).ids));
+  let weighted = 0;
+  let total = 0;
+  for (const ids of windows) {
+    weighted += (await scoreTokens(session, ids)) * ids.length;
+    total += ids.length;
   }
+  return weighted / total;
+}
+
+async function scoreTokens(session: ort.InferenceSession, ids: number[]) {
   const shape = [1, ids.length];
   const all: Record<string, ort.Tensor> = {
     input_ids: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), shape),

@@ -13,6 +13,13 @@ export function Providers({ children }: { children: ReactNode }) {
     for (const store of [useCheckerStore, useHistoryStore]) {
       void (store as Partial<typeof store>).persist?.rehydrate();
     }
+    // Another tab saved a check: load it, or this tab's next save drops it.
+    const onStorage = ({ key }: StorageEvent) => {
+      const { persist } = useHistoryStore;
+      if (key === persist.getOptions().name) void persist.rehydrate();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   return (

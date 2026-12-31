@@ -104,7 +104,9 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function phrasePattern(phrases: string[]): RegExp {
   const body = [...phrases]
     .sort((a, b) => b.length - a.length)
-    .map((phrase) => escape(phrase).replaceAll("'", "['’]"))
+    .map((phrase) =>
+      escape(phrase).replaceAll("'", "['’]").replaceAll(" ", "\\s+"),
+    )
     .join("|");
   return new RegExp(`(?<![\\p{L}\\p{N}])(?:${body})(?![\\p{L}\\p{N}])`, "giu");
 }
@@ -166,7 +168,7 @@ export function findSignals(text: string, type: TextType): Signal[] {
 
   const triads = find(
     text,
-    /[\p{L}'’-]+(?: [\p{L}'’-]+){0,3}, [\p{L}'’-]+(?: [\p{L}'’-]+){0,3}, and [\p{L}'’-]+/gu,
+    /[\p{L}'’-]+(?:\s[\p{L}'’-]+){0,3},\s[\p{L}'’-]+(?:\s[\p{L}'’-]+){0,3},\sand\s[\p{L}'’-]+/gu,
   );
   if (triads.length >= 2 && per200(triads.length) >= 1.5) {
     signals.push({

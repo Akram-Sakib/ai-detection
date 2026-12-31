@@ -1,5 +1,9 @@
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import {
+  createJSONStorage,
+  persist,
+  type StateStorage,
+} from "zustand/middleware";
 
 import { type Report, type TextType } from "../lib/types";
 
@@ -13,6 +17,22 @@ type CheckerState = {
   setReport: (report: Report | null) => void;
   open: (saved: { type: TextType; text: string; report: Report }) => void;
 };
+
+/** A draft too big for local storage still works; it just isn't kept. */
+function draftStorage(): StateStorage {
+  const store = localStorage;
+  return {
+    getItem: (key) => store.getItem(key),
+    removeItem: (key) => store.removeItem(key),
+    setItem: (key, value) => {
+      try {
+        store.setItem(key, value);
+      } catch {
+        store.removeItem(key);
+      }
+    },
+  };
+}
 
 /** What is on the checker page. The draft survives a reload. */
 export const useCheckerStore = create<CheckerState>()(
@@ -29,7 +49,7 @@ export const useCheckerStore = create<CheckerState>()(
     {
       name: "tellmark-draft",
       version: 1,
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(draftStorage),
       skipHydration: true,
     },
   ),

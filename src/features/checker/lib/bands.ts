@@ -31,4 +31,11 @@ export function bandShares(sentences: Sentence[]): Record<Band, number> {
   return { ai, unclear, human: 100 - ai - unclear };
 }
 
-export const toPercent = (score: number) => Math.round(score * 100);
+/** Rounds to a whole percentage, but never up into the next band. */
+export function toPercent(score: number): number {
+  const percent = Math.round(score * 100);
+  for (const limit of [HUMAN_BELOW, AI_FROM]) {
+    if (score < limit && percent >= limit * 100) return limit * 100 - 1;
+  }
+  return percent;
+}

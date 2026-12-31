@@ -23,6 +23,10 @@ import { ReportPanel } from "./report-panel";
 import { StartPanel } from "./start-panel";
 import { TypePicker } from "./type-picker";
 
+/** Dragged text is left to the browser, which drops it in the editor. */
+const hasFiles = (event: DragEvent) =>
+  event.dataTransfer.types.includes("Files");
+
 export function Checker() {
   const { type, text, report, setType, setText, setReport } = useCheckerStore();
   const addToHistory = useHistoryStore((state) => state.add);
@@ -96,7 +100,10 @@ export function Checker() {
   const openFile = async (file: File | undefined) => {
     if (!file) return;
     try {
-      changeText(await readTextFile(file));
+      const next = await readTextFile(file);
+      // A check started meanwhile would report on the old text.
+      cancelCheck();
+      changeText(next);
     } catch (error) {
       setProblem(
         error instanceof Error ? error.message : "That file couldn't be read.",
@@ -105,6 +112,7 @@ export function Checker() {
   };
 
   const onDrop = (event: DragEvent) => {
+    if (!hasFiles(event)) return;
     event.preventDefault();
     setDragging(false);
     if (!running) void openFile(event.dataTransfer.files[0]);
@@ -120,6 +128,7 @@ export function Checker() {
       <section
         aria-label="Your text"
         onDragOver={(event) => {
+          if (!hasFiles(event)) return;
           event.preventDefault();
           setDragging(true);
         }}

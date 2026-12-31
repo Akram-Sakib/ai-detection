@@ -3,7 +3,7 @@
 ## Pipeline
 
 1. `lib/segment.ts` splits the text into sentences.
-2. The whole text is cut into even chunks of up to about 330 words, since the model reads 512 tokens at a time. The overall score is the average of the chunk scores, weighted by length.
+2. The whole text is cut into even chunks of up to about 330 words, since the model reads 512 tokens at a time. The overall score is the average of the chunk scores, weighted by length. A chunk that still has too many tokens, such as text without full stops, is read in several windows.
 3. Each sentence is scored again together with its neighbours: at least three sentences and, where the text allows, 40 words. Above 45 sentences, groups of three share one score so long texts stay quick.
 4. `lib/signals.ts` looks for writing habits with plain rules. They explain; they never change a score.
 

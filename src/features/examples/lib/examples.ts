@@ -14,7 +14,7 @@ export type Example = {
 };
 
 const aiScores: Record<TextType, { plain: number; edited: number }> = {
-  email: { plain: 0.927, edited: 0.065 },
+  email: { plain: 0.927, edited: 0.064 },
   "cover-letter": { plain: 0.927, edited: 0.038 },
   "research-paper": { plain: 0.923, edited: 0.031 },
   article: { plain: 0.923, edited: 0.031 },

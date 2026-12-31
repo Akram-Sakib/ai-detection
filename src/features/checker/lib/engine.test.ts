@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { bandOf, bandShares } from "./bands";
+import { bandLabels, bandOf, bandShares, toPercent } from "./bands";
 import { buildReport } from "./build-report";
+import { readTextFile } from "./read-file";
 import { samples } from "./samples";
 import {
   countWords,
@@ -11,6 +12,7 @@ import {
 } from "./segment";
 import { findSignals } from "./signals";
 import { textTypeIds } from "./text-types";
+import { tokenWindows } from "./token-windows";
 import { whyNotCheckable } from "./validate";
 
 const slices = (text: string) =>
@@ -29,6 +31,17 @@ describe("splitSentences", () => {
       "Hi Sam,",
       "Is it done?",
       "Thanks",
+    ]);
+  });
+
+  it("joins lines that were broken to fit a page width", () => {
+    const text =
+      "I wanted to say that the meeting we planned for this coming\nweek has moved. The new room belongs to our colleague from\nthe Dhaka office.\n\nThanks,\nBob";
+    expect(slices(text)).toEqual([
+      "I wanted to say that the meeting we planned for this coming\nweek has moved.",
+      "The new room belongs to our colleague from\nthe Dhaka office.",
+      "Thanks,",
+      "Bob",
     ]);
   });
 
@@ -149,5 +162,53 @@ describe("whyNotCheckable", () => {
     expect(whyNotCheckable("আমি আজকে অফিসে যাব না ".repeat(20))).toMatch(
       /English/,
     );
+  });
+});
+
+describe("tokenWindows", () => {
+  it("reads every token of a long passage", () => {
+    const body = Array.from({ length: 1300 }, (_, i) => i + 10);
+    const windows = tokenWindows([1, ...body, 2]);
+    expect(windows).toHaveLength(3);
+    expect(windows.flatMap((ids) => ids.slice(1, -1))).toEqual(body);
+    for (const ids of windows) {
+      expect(ids.length).toBeLessThanOrEqual(512);
+      expect([ids[0], ids.at(-1)]).toEqual([1, 2]);
+    }
+  });
+
+  it("leaves a short passage alone", () => {
+    expect(tokenWindows([1, 5, 2])).toEqual([[1, 5, 2]]);
+  });
+});
+
+describe("toPercent", () => {
+  it("never shows a number from another band", () => {
+    expect([0.2499, 0.25, 0.7499, 0.75, 0.927].map(toPercent)).toEqual([
+      24, 25, 74, 75, 93,
+    ]);
+    expect(bandLabels[bandOf(0.7499)]).toBe("Can't tell");
+  });
+});
+
+describe("findSignals on wrapped lines", () => {
+  it("finds a phrase that a line break splits", () => {
+    const text = `I hope this email\nfinds you well. This is crucial. ${"We met. ".repeat(20)}`;
+    const found = findSignals(text, "email").find(
+      ({ id }) => id === "stock-phrases",
+    );
+    expect(found?.matches).toHaveLength(2);
+  });
+});
+
+describe("readTextFile", () => {
+  const read = (bytes: number[]) =>
+    readTextFile(new File([new Uint8Array(bytes)], "a.txt"));
+
+  it("reads the encodings Windows apps save", async () => {
+    expect(await read([0x49, 0x74, 0x92, 0x73])).toBe("It’s");
+    expect(await read([0xff, 0xfe, 0x48, 0, 0x69, 0])).toBe("Hi");
+    expect(await read([0xef, 0xbb, 0xbf, 0x48, 0x69])).toBe("Hi");
+    expect(await read([0x61, 0x0d, 0x0a, 0x62])).toBe("a\nb");
   });
 });
