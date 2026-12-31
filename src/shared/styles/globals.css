@@ -38,30 +38,33 @@
   --human-text: oklch(0.43 0.09 165);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.185 0.018 265);
-  --foreground: oklch(0.94 0.006 255);
-  --card: oklch(0.225 0.02 265);
-  --primary: oklch(0.94 0.006 255);
-  --primary-foreground: oklch(0.2 0.02 265);
-  --secondary: oklch(0.29 0.022 265);
-  --muted: oklch(0.275 0.021 265);
-  --muted-foreground: oklch(0.73 0.018 260);
-  --destructive: oklch(0.72 0.16 25);
-  --border: oklch(0.32 0.022 265);
-  --input: oklch(0.42 0.025 265);
-  --ring: oklch(0.68 0.11 262);
+/* Not for print: paper is white, so a printout always uses the light colours. */
+@media not print {
+  .dark {
+    color-scheme: dark;
+    --background: oklch(0.185 0.018 265);
+    --foreground: oklch(0.94 0.006 255);
+    --card: oklch(0.225 0.02 265);
+    --primary: oklch(0.94 0.006 255);
+    --primary-foreground: oklch(0.2 0.02 265);
+    --secondary: oklch(0.29 0.022 265);
+    --muted: oklch(0.275 0.021 265);
+    --muted-foreground: oklch(0.73 0.018 260);
+    --destructive: oklch(0.72 0.16 25);
+    --border: oklch(0.32 0.022 265);
+    --input: oklch(0.42 0.025 265);
+    --ring: oklch(0.68 0.11 262);
 
-  --ai: oklch(0.66 0.17 358);
-  --ai-soft: oklch(0.385 0.095 358);
-  --ai-text: oklch(0.83 0.11 358);
-  --unclear: oklch(0.76 0.135 92);
-  --unclear-soft: oklch(0.385 0.065 92);
-  --unclear-text: oklch(0.88 0.12 95);
-  --human: oklch(0.63 0.1 165);
-  --human-soft: oklch(0.33 0.045 165);
-  --human-text: oklch(0.82 0.1 165);
+    --ai: oklch(0.66 0.17 358);
+    --ai-soft: oklch(0.385 0.095 358);
+    --ai-text: oklch(0.83 0.11 358);
+    --unclear: oklch(0.76 0.135 92);
+    --unclear-soft: oklch(0.385 0.065 92);
+    --unclear-text: oklch(0.88 0.12 95);
+    --human: oklch(0.63 0.1 165);
+    --human-soft: oklch(0.33 0.045 165);
+    --human-text: oklch(0.82 0.1 165);
+  }
 }
 
 @theme inline {
@@ -119,10 +122,13 @@
 }
 
 @media print {
-  :root,
-  .dark {
+  :root {
+    /* The theme switcher sets this inline, which would print a dark page. */
+    color-scheme: light !important;
     --background: white;
     --card: white;
+    --foreground: black;
+    --muted-foreground: oklch(0.32 0.02 262);
   }
   * {
     print-color-adjust: exact;

@@ -26,18 +26,20 @@ Ettin is larger, but far steadier on modern factual prose, which is what people 
 
 ## Results for the chosen model
 
-| Text set                                | Texts | Likely AI | Can't tell | Likely human |
-| --------------------------------------- | ----: | --------: | ---------: | -----------: |
-| AI, 2026 models                         |    56 |        38 |          3 |           15 |
-| Human, papers by non-anglophone authors |   183 |         9 |          6 |          168 |
-| Human, Wikipedia before 2022            |   155 |         5 |          6 |          144 |
-| Human, classic books (first 60 of 306)  |    60 |        17 |         10 |           33 |
+| Text set                                   | Texts | Likely AI | Can't tell | Likely human |
+| ------------------------------------------ | ----: | --------: | ---------: | -----------: |
+| AI, 2026 models                            |    56 |        38 |          3 |           15 |
+| Human, papers by non-anglophone authors    |   183 |         9 |          6 |          168 |
+| Human, Wikipedia before 2022               |   155 |         5 |          6 |          144 |
+| Human, classic books (first 60 of 306)     |    60 |        17 |         10 |           33 |
+| Human, office emails (Enron, 1999 to 2002) |   128 |        23 |         12 |           93 |
 
 On passages of three sentences it is weaker: it caught 78 of 136 AI passages and wrongly flagged 12 of 188 human ones (papers and Wikipedia).
 
 ## Limits
 
 - The 75% cut-off was picked with these same results in view, so expect somewhat worse numbers elsewhere.
-- The benchmark has no emails or cover letters. For those the score is untested.
+- Emails are the weak spot: 18% of real ones were flagged. They come from the [Enron dataset](https://huggingface.co/datasets/corbt/enron-emails): 18 blocks of 100 rows, keeping messages of 95 to 400 words without forwarded text, links, disclaimers or many numbers.
+- There are no human cover letters in the tests, so that type is untested.
 - AI text that was edited, or written to careful instructions, often scores as human. The "Harder one" samples in the app show it.
 - English only, 40 words minimum.

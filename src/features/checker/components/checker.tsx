@@ -149,7 +149,7 @@ export function Checker() {
         </div>
 
         {report ? (
-          <div className="min-h-96 px-5 py-6 sm:px-8 print:p-0">
+          <div className="min-h-96 px-5 py-6 sm:px-8 print:min-h-0 print:p-0">
             <MarkedText
               text={text}
               sentences={report.sentences}

@@ -4,3 +4,11 @@
 - **Test texts** (not included here): [TextSight 2026 benchmark](https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026).
 - **ONNX Runtime Web** (MIT) runs the model; **tokenizers.js** by Hugging Face (Apache-2.0) prepares its input.
 - **Fonts**: Schibsted Grotesk and Newsreader, SIL Open Font License.
+
+## Example texts
+
+The human texts on the Examples page (`src/features/examples/lib/human-texts.ts`) link to their source there.
+
+- **Emails**: [Enron email dataset](https://huggingface.co/datasets/corbt/enron-emails), a public record. Surnames and a phone number were removed.
+- **Articles**: excerpts from Wikipedia, by its contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Reference marks were removed.
+- **Papers**: excerpts from two articles, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

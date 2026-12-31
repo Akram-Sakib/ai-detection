@@ -31,9 +31,10 @@ The first run downloads the detection model (81 MB) into `public/models` and che
 
 ```
 src/
-  app/                 Routes: / (checker), /history, /guide
+  app/                 Routes: / (checker), /examples, /history, /guide
   features/
     checker/           Detection engine, web worker, editor and report
+    examples/          Human and AI texts to try
     history/           Saved checks (local storage)
     guide/             How to read a score, writing tips
   shared/              UI primitives, layout, providers, theme

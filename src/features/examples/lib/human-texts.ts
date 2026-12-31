@@ -1,0 +1,102 @@
+import { type Example } from "./examples";
+
+/**
+ * Texts by people, all from before ChatGPT (30 November 2022). Emails have
+ * surnames and a phone number removed; articles and papers are excerpts.
+ */
+export const humanTexts: Example[] = [
+  {
+    type: "email",
+    title: "Holiday snacks at the office",
+    source: "Enron email, 14 December 2000",
+    href: "https://huggingface.co/datasets/corbt/enron-emails",
+    score: 0.047,
+    text: 'Good morning everyone:\n\nSeveral of us were talking and in order to help us get into the "Holiday Spirit" we thought it would be nice if each of us brought an appetizer, dessert, chips, popcorn, etc. or anything you desire, next Monday, the 18th. We will put everything out in one of the conference rooms and celebrate ALL DAY! Never mind about the calories - this is a once-a-year thing! \n\nThis is not mandatory - just if you want to and if you remember!\n\nAlso, don\'t forget the "Holiday Party" at Damians on Tuesday night 5:30 - 7:30 PM.\n\nHave a great day!\n\nShirley',
+  },
+  {
+    type: "email",
+    title: "Asking an old friend how it's going",
+    source: "Enron email, 18 October 2000",
+    href: "https://huggingface.co/datasets/corbt/enron-emails",
+    score: 0.916,
+    text: "Hey Dan:\nJust wanted to drop you a line. I hadn't talked to you in quite some time and wanted to see how everything was going. I had lunch today with my friend, Andrew, who I think you know. He talked to his good friend Adam and said things were going well with the paper. He told me that everything seemed to be going great and that the paper has been out on print for a little while now. It sounds great! Please let me know how everything is going, because I think its awesome what your doing. Hope to talk to you soon.\nBen",
+  },
+  {
+    type: "email",
+    title: "Planning a trip",
+    source: "Enron email, 17 October 2000",
+    href: "https://huggingface.co/datasets/corbt/enron-emails",
+    score: 0.066,
+    text: "I wanted to reply, even though I have called recently. Work has slowed down a little bit, but will probably pick up in a week or two. I have traded calls with Kara the past two days, so I haven't talked to her in some time. Anyway, I hope your figuring out where we should go for a trip this sping. We will have to know whether Megan and I need to work on our golf games or not. We have been thinking maybe you guys are thinking about going to Ireland or England to play some of the old courses of this world. Or maybe you have been thinking about going to Paris to visit the city of love. Anyway, these are just some of the thinks we have been thinking about. Talk to you soon.\nLove\nBen",
+  },
+  {
+    type: "email",
+    title: "Help with a resume",
+    source: "Enron email, 20 October 2000",
+    href: "https://huggingface.co/datasets/corbt/enron-emails",
+    score: 0.877,
+    text: "Ashley:\nThanks for sending this e-mail so quickly. I would like to suggest a couple of changes to your resume just to \"tighten\" it up a little bit. These are just minor changes that will make it look more consistent. I also talked to a women who sits two seats down from me, who is a recruiter for another group. She wanted to take a look at your resume once it was ready. Let's try and talk about this later today or this weekend, so you can make these changes. Once we get things going internally, I know we can get you over here at Enron pretty quickly. If I don't hear from you later today, please try me at home. Talk to you soon.\nBen",
+  },
+  {
+    type: "email",
+    title: "Paying for a student's trip",
+    source: "Enron email, 3 November 2000",
+    href: "https://huggingface.co/datasets/corbt/enron-emails",
+    score: 0.071,
+    text: "Larry,\n\nI just recieved Ashley's request for support for her trip to Las Vegas, and I am pleased to inform you that ETS will provide her with $250 to assist in her expenses. It sounds like quite an honor and I am sure you are quite proud of her!! A check will be processed and sent to you.\n\nPlease tell Ashley that she did an excellent job of drafting the request. I could tell that she spent extra time and effort on it!\n\nAll of us wish her good luck in the competition. Please let us know how she does.\n\nMike",
+  },
+  {
+    type: "article",
+    title: "Remote work",
+    source: "Wikipedia, 30 November 2021",
+    href: "https://en.wikipedia.org/w/index.php?oldid=1057969894",
+    licence: "CC BY-SA 3.0",
+    score: 0.088,
+    text: 'Remote work, also called telecommuting, distance working, telework, teleworking, working from home (WFH), mobile work, remote job, work from anywhere (WFA), and flexible workplace, is a work arrangement in which employees do not commute to a central place of work, such as an office building, warehouse, or store.\n\nIn the 1990s, telecommuting became the subject of pop culture attention. In 1995, the motto that "work is something you do, not something you travel to" was coined. Variations of this motto include: "Work is something we DO, not a place that we GO" and "Work is what we do, not where we are." Telecommuting has been adopted by a range of businesses, governments and not-for-profit organizations. Organizations may use telecommuting to reduce costs (telecommuting employees do not require an office or cubicle, a space which needs to be rented or purchased, and incurs additional costs such as lighting, climate control, etc.). Some organizations adopt telecommuting to improve workers\' quality of life, as teleworking typically reduces commuting time and time stuck in traffic jams. Along with this, teleworking may make it easier for workers to balance their work responsibilities with their personal life and family roles (e.g., caring for children or elderly parents). Some organizations adopt teleworking for environmental reasons, as telework can reduce congestion and air pollution, with fewer cars on the roads.',
+  },
+  {
+    type: "article",
+    title: "Rickshaw",
+    source: "Wikipedia, 15 October 2021",
+    href: "https://en.wikipedia.org/w/index.php?oldid=1050002472",
+    licence: "CC BY-SA 3.0",
+    score: 0.05,
+    text: 'A rickshaw originally denoted a two- or three-wheeled passenger cart, now known as a pulled rickshaw, which is generally pulled by one person carrying one passenger. The first known use of the term was in 1879. Over time, cycle rickshaws (also known as pedicabs or trishaws), auto rickshaws, and electric rickshaws were invented, and have replaced the original pulled rickshaws, with a few exceptions for their use in tourism.\n\nPulled rickshaws created a popular form of transportation, and a source of employment for male labourers, within Asian cities in the 19th century. Their appearance was related to newly acquired knowledge of ball-bearing systems. Their popularity declined as cars, trains and other forms of transportation became widely available.\n\nAuto rickshaws are becoming more popular in some cities in the 21st century as an alternative to taxis because of their low cost of hire.\n\nRickshaw originates from the Japanese word jinrikisha (人力車, 人 jin = human, 力 riki = power or force, 車 sha = vehicle), which literally means "human-powered vehicle".\n\nThe first rickshaws were invented in France in the late 17th century, to fulfill, along with other types of carriages such as cabriolets and fiacres, the unmet demand for public transportation created by the 1679 cessation of Paris\' first omnibus service. These vehicles, called "vinaigrettes" for their resemblance to the handcarts used by contemporary vinegar-sellers, were fully-enclosed two-wheeled carriages with space for a single person. Usually, they were moved by two people; one holding the bars at the front and the other pushing from behind.',
+  },
+  {
+    type: "article",
+    title: "Street food",
+    source: "Wikipedia, 24 November 2021",
+    href: "https://en.wikipedia.org/w/index.php?oldid=1056991809",
+    licence: "CC BY-SA 3.0",
+    score: 0.051,
+    text: "Street food is ready-to-eat food or drink sold by a hawker, or vendor, in a street or other public place, such as at a market or fair. It is often sold from a portable food booth, food cart, or food truck and meant for immediate consumption. Some street foods are regional, but many have spread beyond their region of origin. Most street foods are classified as both finger food and fast food, and are typically cheaper than restaurant meals. The types of street food varies among regions and cultures in different countries around the world. According to a 2007 study from the Food and Agriculture Organization, 2.5 billion people eat street food every day. A majority of middle-income consumers rely on the quick access and cheap service of street food for daily nutrition and job opportunities, especially in developing countries.\n\nToday, people may purchase street food for a number of reasons, such as convenience, to get flavourful food for a reasonable price in a sociable setting, prompt service, to try ethnic cuisines, or for nostalgia.",
+  },
+  {
+    type: "article",
+    title: "Public library",
+    source: "Wikipedia, 26 November 2021",
+    href: "https://en.wikipedia.org/w/index.php?oldid=1057321629",
+    licence: "CC BY-SA 3.0",
+    score: 0.181,
+    text: "A public library is a library that is accessible by the general public and is usually funded from public sources, such as taxes. It is operated by librarians and library paraprofessionals, who are also civil servants.\n\nThere are five fundamental characteristics shared by public libraries: they are generally supported by taxes (usually local, though any level of government can and may contribute); they are governed by a board to serve the public interest; they are open to all, and every community member can access the collection; they are entirely voluntary in that no one is ever forced to use the services provided; and they provide basic services without charge.\n\nPublic libraries exist in many countries across the world and are often considered an essential part of having an educated and literate population. Public libraries are distinct from research libraries, school libraries, and other special libraries in that their mandate is to serve the general public's information needs rather than the needs of a particular school, institution, or research population. Public libraries also provide free services such as preschool story times to encourage early literacy, quiet study and work areas for students and professionals, or book clubs to encourage appreciation of literature in adults. Public libraries typically allow users to borrow books and other materials, i.e., take off the premises temporarily; they also have non-circulating reference collections and provide computer and Internet access to patrons.",
+  },
+  {
+    type: "research-paper",
+    title: "Attachment and attachment quality",
+    source: "Forslund et al., Attachment & Human Development, 2021",
+    href: "https://doi.org/10.1080/14616734.2020.1840762",
+    licence: "CC BY 4.0",
+    score: 0.04,
+    text: "Attachment is not the same thing as attachment quality, but these concepts are often conflated. Attachment refers to an affectional bond in which an individual is motivated to seek and maintain proximity to, and comfort from, particular familiar persons (safe haven when the infant is alarmed. Caregivers who have regularly interacted with and protected the infant when the infant has been alarmed usually come to be represented by the infant as someone he or she can turn to when in need (i.e. as a safe haven). Importantly, even the most sensitive and responsive of caregivers necessarily “tune out” from time to time – to visit the bathroom, make tea, or even temporarily hand over caregiving to another trusted person familiar to the infant, while the caregiver attends to other matters. Thus, that a caregiver provides a safe haven does not necessitate that this person is constantly accessible for the infant physically, or even psychologically, or that the child is securely attached to that caregiver. Conversely, being physically present does not necessarily mean that a caregiver is emotionally available.",
+  },
+  {
+    type: "research-paper",
+    title: "Methods: growing stem cells",
+    source: "Sánchez-Botet et al., Cellular Oncology, 2021",
+    href: "https://doi.org/10.1007/s13402-021-00636-7",
+    licence: "CC BY 4.0",
+    score: 0.031,
+    text: "The use of human iPSCs in the present work was approved by the competent authorities (Commission on Guarantees concerning the Donation and Use of Human Tissues and Cells of the Carlos III Spanish National Institute of Health). A control human iPSC line generated from a healthy individual (codename FiPS Ctrl1-mR5F-6, registered in the National Stem Cell Bank, Carlos III Spanish National Institute of Health) was used for the generation of human iPSC-CCNP knock-outs (KOs). Cells were cultured in 1:100 Matrigel (354277, Corning)-coated dishes and routinely maintained in mTeSR1 medium (Stem Cell Technologies). The medium was changed every day. Cells were split by dissociation with 0.5 mM ethylenediaminetetraacetic acid (EDTA) (AM9260G, Invitrogen) for 2 min at 37 °C and seeded on Matrigel-coated plates. Cell lines were used at passages 20–45.",
+  },
+];

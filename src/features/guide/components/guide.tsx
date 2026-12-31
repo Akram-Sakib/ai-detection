@@ -18,6 +18,13 @@ const results = [
     unclear: 6,
     human: 144,
   },
+  {
+    set: "Office emails from around 2000",
+    texts: 128,
+    ai: 23,
+    unclear: 12,
+    human: 93,
+  },
 ];
 
 const tips = [
@@ -75,10 +82,7 @@ export function Guide({ skill }: { skill: string }) {
       </Section>
 
       <Section title="How often it was right">
-        <p>
-          We ran it on 394 English texts from a public benchmark whose authors
-          are known.
-        </p>
+        <p>We ran it on 522 English texts whose authors are known.</p>
         <div className="overflow-x-auto rounded-xl border bg-card">
           <table className="w-full min-w-lg text-sm">
             <thead className="border-b text-left text-muted-foreground">
@@ -108,9 +112,9 @@ export function Guide({ skill }: { skill: string }) {
           </table>
         </div>
         <p>
-          So it caught about two in three AI texts, and wrongly flagged 14 of
-          338 human ones. None of these were emails or cover letters, so expect
-          less certainty there.
+          It caught about two in three AI texts. It wrongly flagged 4% of the
+          papers and Wikipedia articles, but 18% of the real emails, so be extra
+          careful with an email that scores as AI. Cover letters are untested.
         </p>
       </Section>
 
@@ -153,7 +157,7 @@ export function Guide({ skill }: { skill: string }) {
           before you ask for a draft.
         </p>
         <CopyButton text={skill} label="Copy the skill" />
-        <pre className="max-h-96 overflow-auto rounded-xl border bg-card p-4 text-sm leading-relaxed whitespace-pre-wrap">
+        <pre className="max-h-96 overflow-auto rounded-xl border bg-card p-4 text-sm leading-relaxed whitespace-pre-wrap print:max-h-none">
           {skill}
         </pre>
       </Section>
@@ -174,6 +178,13 @@ export function Guide({ skill }: { skill: string }) {
             href="https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026"
           >
             TextSight 2026 benchmark
+          </a>{" "}
+          and the{" "}
+          <a
+            className="underline underline-offset-4"
+            href="https://huggingface.co/datasets/corbt/enron-emails"
+          >
+            Enron email dataset
           </a>
           . The method is written up in the{" "}
           <a

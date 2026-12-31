@@ -73,7 +73,7 @@ function withMatches(text: string, range: Range, matches: Range[]) {
       text.slice(cursor, start),
       <mark
         key={start}
-        className="rounded-sm bg-foreground px-0.5 text-background no-underline"
+        className="rounded-sm bg-foreground px-0.5 text-background no-underline print:bg-transparent print:font-bold print:text-foreground print:outline print:outline-foreground"
       >
         {text.slice(start, end)}
       </mark>,
