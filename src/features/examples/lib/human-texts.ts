@@ -2,7 +2,8 @@ import { type Example } from "./examples";
 
 /**
  * Texts by people, all from before ChatGPT (30 November 2022). Emails have
- * surnames and a phone number removed; articles and papers are excerpts.
+ * surnames and a phone number removed; articles and papers are excerpts. Cover
+ * letters are model letters from old books, since real ones are private.
  */
 export const humanTexts: Example[] = [
   {
@@ -98,5 +99,41 @@ export const humanTexts: Example[] = [
     licence: "CC BY 4.0",
     score: 0.031,
     text: "The use of human iPSCs in the present work was approved by the competent authorities (Commission on Guarantees concerning the Donation and Use of Human Tissues and Cells of the Carlos III Spanish National Institute of Health). A control human iPSC line generated from a healthy individual (codename FiPS Ctrl1-mR5F-6, registered in the National Stem Cell Bank, Carlos III Spanish National Institute of Health) was used for the generation of human iPSC-CCNP knock-outs (KOs). Cells were cultured in 1:100 Matrigel (354277, Corning)-coated dishes and routinely maintained in mTeSR1 medium (Stem Cell Technologies). The medium was changed every day. Cells were split by dissociation with 0.5 mM ethylenediaminetetraacetic acid (EDTA) (AM9260G, Invitrogen) for 2 min at 37 °C and seeded on Matrigel-coated plates. Cell lines were used at passages 20–45.",
+  },
+  {
+    type: "cover-letter",
+    title: "Applying as a stenographer",
+    source: "Model letter from “How to Write Letters” by M. O. Crowther, 1922",
+    href: "https://www.gutenberg.org/ebooks/22222",
+    licence: "public domain in the US",
+    score: 0.071,
+    text: "Dear Sir:\n\nThis may interest you:\n\nI can take dictation at an average rate of 100 words a minute and I can read my notes. They are always accurate. If you will try me, you will find you do not have to repeat any dictation. I never misspell words.\n\nI am nineteen, a high school graduate, quick and accurate at figures. I have a good position now, uptown, but I should prefer to be with some large corporation downtown. I am interested in a position with room at the top.\n\nI am willing to work for $18 a week until I have demonstrated my ability and then I know you will think me worth more.\n\nA letter or a telephone message will bring me in any morning you say to take your morning's dictation, write your letters, and leave the verdict to you.\n\nWill you let me try?",
+  },
+  {
+    type: "cover-letter",
+    title: "Applying without experience",
+    source: "Model letter from “How to Write Letters” by M. O. Crowther, 1922",
+    href: "https://www.gutenberg.org/ebooks/22222",
+    licence: "public domain in the US",
+    score: 0.854,
+    text: "Dear Sir:\n\nThis is in answer to your advertisement for a secretary, in which you ask that the experience of the applicant be set forth. I have had no experience whatsoever as a secretary. Therefore, although I might have a great deal to learn, I should have nothing to unlearn.\n\nI understand what is expected of a secretary, and I hope that I have at least the initial qualifications. I have had a fair education, having graduated from Central High School and the Crawford Business Academy, and I have done a great deal of reading. I am told that I can write a good letter. I know that I can take any kind of dictation and that I can transcribe it accurately, and I have no difficulty in writing letters from skeleton suggestions.\n\nYour advertisement does not give the particular sort of business that you are engaged in, but in the course of my reading I have gathered a working knowledge of economics, finance, business practice, and geography, some of which might be useful. I am writing this letter in spite of the fact that you specified that experience was necessary, because one of my friends, who is secretary to a very well-known corporation president, told me that she began in her present place quite without experience and found herself helped rather than handicapped by the lack of it.\n\nI am twenty-two years old and I can give you any personal or social references that you might care for. I have no ideas whatsoever on salary. In fact, it would be premature even to think of anything of the kind. What I am most anxious about is to have a talk with you.\n\nVery truly yours,\n(Miss) Margaret Booth",
+  },
+  {
+    type: "cover-letter",
+    title: "Applying as a sales manager",
+    source: "Model letter from “How to Write Letters” by M. O. Crowther, 1922",
+    href: "https://www.gutenberg.org/ebooks/22222",
+    licence: "public domain in the US",
+    score: 0.036,
+    text: "Dear Sir:\n\nMr. A. C. Brown of the Bronson Company tells me you are in immediate need of a sales manager for the Western Illinois territory.\n\nWestern Illinois offers a promising opportunity for the sale of farm implements and devices. During my experience with the Johnson & Jones Company, I got to know the people of this section very well, and I know how to approach them. The farmers are well-to-do and ready for improvements that will better their homes, lands, and stock. There could not be a better place to start.\n\nAs Mr. Brown will tell you, I have been with the Bronson Company for five years. I started as clerk in the credit office, gradually working out into the field -- first as investigator, then salesman, and for the last two years as sales manager of the Western Virginia territory. The returns from this field have increased 100 per cent. since I began. With the hearty coöperation of the men on the road, I have built up a system about which I should like to tell you. It would work out splendidly selling Defiance Harrows in Western Illinois.\n\nMy home is in Joliet and I want to make my headquarters there. I have no other reason for quitting the Bronson Company, who are very fair as far as salary and advancement are considered.\n\nMy telephone number is Cherry 100. A wire or letter will bring me to Columbus to talk with you.\n\nVery truly yours,\nGerald Barbour",
+  },
+  {
+    type: "cover-letter",
+    title: "A graduate's first job",
+    source: "Model letter from “Business English” by Rose Buhlig, 1914",
+    href: "https://www.gutenberg.org/ebooks/38046",
+    licence: "public domain in the US",
+    score: 0.907,
+    text: "Dear Sir:\n\nI am answering your advertisement in to-day's Record for a clerk because I wish to get started in the wholesale dry goods business, my idea being to work into the sales department. If the position that you advertise affords such an opportunity, I wish to apply for it.\n\nI have had a little experience in the retail dry goods business, having worked as clerk for Mr. Amos Jones of this city during the past two summers. What I have seen and learned of the business makes me feel that I have ability as a dry goods salesman. I shall be glad to work hard in a clerical position if only I get a chance to learn and to advance.\n\nI am eighteen years of age and have just graduated from the Blank High School, where I took the four-year commercial course. This, as you know, includes business arithmetic, bookkeeping, and some business practice. During the last two years I was business manager of the high school paper. This position gave me considerable experience in handling details rapidly and in soliciting advertising. It is this latter experience that makes me feel that I would have success in selling.\n\nI am confident that I can please you, and I should be grateful if you will grant me an interview. Mr. Amos Jones, 815 E. 47th St., will be glad to give you any information that you may wish as to my work, and if you desire I can furnish other references.\n\nYours respectfully,",
   },
 ];

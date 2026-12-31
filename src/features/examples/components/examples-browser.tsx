@@ -21,23 +21,21 @@ export function ExamplesBrowser() {
           <h2 className="text-xl font-semibold tracking-tight">
             Written by people
           </h2>
-          {human.length > 0 ? (
-            <ul className="mt-4 space-y-4">
-              {human.map((example) => (
-                <ExampleCard
-                  key={example.title}
-                  example={example}
-                  author="human"
-                />
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-4 rounded-xl border bg-card p-5 text-muted-foreground">
-              We found no human cover letter that is both free to share and
-              surely from before ChatGPT. Try one you wrote before November
-              2022.
+          {type === "cover-letter" && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Real cover letters are private, so these come from letter-writing
+              books. The language is a century old.
             </p>
           )}
+          <ul className="mt-4 space-y-4">
+            {human.map((example) => (
+              <ExampleCard
+                key={example.title}
+                example={example}
+                author="human"
+              />
+            ))}
+          </ul>
         </section>
         <section>
           <h2 className="text-xl font-semibold tracking-tight">

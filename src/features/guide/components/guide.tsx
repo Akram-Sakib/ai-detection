@@ -114,7 +114,9 @@ export function Guide({ skill }: { skill: string }) {
         <p>
           It caught about two in three AI texts. It wrongly flagged 4% of the
           papers and Wikipedia articles, but 18% of the real emails, so be extra
-          careful with an email that scores as AI. Cover letters are untested.
+          careful with an email that scores as AI. We only found four human
+          cover letters to try, all from old books, and it got two of them
+          wrong.
         </p>
       </Section>
 

@@ -40,6 +40,6 @@ On passages of three sentences it is weaker: it caught 78 of 136 AI passages and
 
 - The 75% cut-off was picked with these same results in view, so expect somewhat worse numbers elsewhere.
 - Emails are the weak spot: 18% of real ones were flagged. They come from the [Enron dataset](https://huggingface.co/datasets/corbt/enron-emails): 18 blocks of 100 rows, keeping messages of 95 to 400 words without forwarded text, links, disclaimers or many numbers.
-- There are no human cover letters in the tests, so that type is untested.
+- Cover letters are barely tested. Of four human ones, all model letters from books of 1914 and 1922, two were flagged. That is too few to give a rate.
 - AI text that was edited, or written to careful instructions, often scores as human. The "Harder one" samples in the app show it.
 - English only, 40 words minimum.

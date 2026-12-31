@@ -12,3 +12,4 @@ The human texts on the Examples page (`src/features/examples/lib/human-texts.ts`
 - **Emails**: [Enron email dataset](https://huggingface.co/datasets/corbt/enron-emails), a public record. Surnames and a phone number were removed.
 - **Articles**: excerpts from Wikipedia, by its contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Reference marks were removed.
 - **Papers**: excerpts from two articles, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Cover letters**: model letters from [How to Write Letters](https://www.gutenberg.org/ebooks/22222) by Mary Owens Crowther (1922) and [Business English](https://www.gutenberg.org/ebooks/38046) by Rose Buhlig (1914), through Project Gutenberg. Public domain in the United States. Addresses were left out.
