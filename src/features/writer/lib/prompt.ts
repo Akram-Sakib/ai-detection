@@ -14,7 +14,7 @@ export const writingTypes: Record<
 - Paragraph 1: what is being asked, and the reason, in two sentences.
 - Paragraph 2: the details from the notes and what each one means for the reader, in three or four sentences.
 - Paragraph 3: the fallback or the open question, and which outcome the writer would prefer and why, in two or three sentences.
-- One plain closing line and the name.`,
+- One plain closing line, then the name on its own line.`,
     placeholder:
       "To my teacher, Mr. Rahman. I will miss Monday's chemistry lab because my sister is getting married in Sylhet. We leave Saturday night and I'm back on Wednesday. Can I do it with the Thursday group? I've finished the pre-lab sheet, but I'm not sure about question 4. If Thursday is full, I can come on Sunday. From Akram.",
   },
@@ -22,7 +22,7 @@ export const writingTypes: Record<
     label: "Cover letter",
     piece: "a cover letter",
     shape: `Write 180 to 240 words. Open with "Dear Hiring Manager," unless the notes give a name.
-- Paragraph 1: the job, and the one thing in the notes that fits it best.
+- Paragraph 1: name the job, then go straight to what the person did, with its numbers and names. No sentence about what draws them to the job or what they enjoy.
 - Paragraph 2, the longest, five or six sentences: what the person did, the problem they met, what they changed, and what they took from it.
 - Paragraph 3: what experience is missing, said openly, and how what they did still helps here.
 - Paragraph 4: when they can start, only if the notes say so. Do not say when they are free to talk.
@@ -36,7 +36,7 @@ export const writingTypes: Record<
     shape: `Write 280 to 380 words, with a short plain title on the first line.
 - Hold the opinion in the notes from start to finish.
 - Five paragraphs of different lengths. Paragraph 1 states the opinion straight away.
-- Argue from everyday situations anyone would know. Do not claim they happened to you, and quote no studies.
+- Argue from everyday situations anyone would know. Never write "I have seen" or tell a personal story, and quote no studies.
 - Give the best point against the opinion its own paragraph, then answer it.
 - End on a concrete detail or a practical rule.`,
     placeholder:
