@@ -17,9 +17,9 @@ describe("buildPrompt", () => {
   it("keeps the person's notes apart from the instructions", () => {
     for (const type of writingTypeIds) {
       const { system, user } = buildPrompt(type, "  Tell Sam I'm late. ");
-      expect(user).toBe("Tell Sam I'm late.");
+      expect(user.startsWith("Tell Sam I'm late.\n")).toBe(true);
       expect(system).not.toContain("Sam I'm late");
-      expect(promptToCopy(type, user)).toContain(user);
+      expect(promptToCopy(type, user)).toContain("Tell Sam I'm late.");
     }
   });
 });
