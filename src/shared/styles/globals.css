@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Ink on cool paper, with three highlighter colours that carry the meaning:
+ * pink is likely AI, yellow is unclear, green is likely human. Nothing else in
+ * the interface uses them.
+ */
+:root {
+  color-scheme: light;
+  --background: oklch(0.972 0.004 255);
+  --foreground: oklch(0.22 0.025 265);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.25 0.035 265);
+  --primary-foreground: oklch(0.985 0.003 255);
+  --secondary: oklch(0.94 0.007 255);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 0.007 255);
+  --muted-foreground: oklch(0.47 0.022 262);
+  --destructive: oklch(0.52 0.2 27);
+  --border: oklch(0.89 0.01 258);
+  --input: oklch(0.8 0.015 258);
+  --ring: oklch(0.55 0.11 262);
+
+  --ai: oklch(0.8 0.135 358);
+  --ai-soft: oklch(0.915 0.06 358);
+  --ai-text: oklch(0.47 0.19 5);
+  --unclear: oklch(0.86 0.155 95);
+  --unclear-soft: oklch(0.945 0.085 98);
+  --unclear-text: oklch(0.46 0.095 75);
+  --human: oklch(0.76 0.115 165);
+  --human-soft: oklch(0.94 0.04 165);
+  --human-text: oklch(0.43 0.09 165);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.185 0.018 265);
+  --foreground: oklch(0.94 0.006 255);
+  --card: oklch(0.225 0.02 265);
+  --primary: oklch(0.94 0.006 255);
+  --primary-foreground: oklch(0.2 0.02 265);
+  --secondary: oklch(0.29 0.022 265);
+  --muted: oklch(0.275 0.021 265);
+  --muted-foreground: oklch(0.73 0.018 260);
+  --destructive: oklch(0.72 0.16 25);
+  --border: oklch(0.32 0.022 265);
+  --input: oklch(0.42 0.025 265);
+  --ring: oklch(0.68 0.11 262);
+
+  --ai: oklch(0.66 0.17 358);
+  --ai-soft: oklch(0.385 0.095 358);
+  --ai-text: oklch(0.83 0.11 358);
+  --unclear: oklch(0.76 0.135 92);
+  --unclear-soft: oklch(0.385 0.065 92);
+  --unclear-text: oklch(0.88 0.12 95);
+  --human: oklch(0.63 0.1 165);
+  --human-soft: oklch(0.33 0.045 165);
+  --human-text: oklch(0.82 0.1 165);
+}
+
+@theme inline {
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-reading), ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ai: var(--ai);
+  --color-ai-soft: var(--ai-soft);
+  --color-ai-text: var(--ai-text);
+  --color-unclear: var(--unclear);
+  --color-unclear-soft: var(--unclear-soft);
+  --color-unclear-text: var(--unclear-text);
+  --color-human: var(--human);
+  --color-human-soft: var(--human-soft);
+  --color-human-text: var(--human-text);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  .dark {
+    --background: white;
+    --card: white;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+}
