@@ -10,7 +10,7 @@ export const writingTypes: Record<
     label: "Email",
     piece: "an email",
     shape: `Write 90 to 120 words. Say each fact once and never repeat the request.
-- A plain subject line, then a greeting with the reader's name.
+- First line: "Subject:" and a plain subject. Then a greeting with the reader's name.
 - Paragraph 1: what the writer will miss, need or want, and why, in two sentences.
 - Paragraph 2: the rest of the notes, in three or four sentences.
 - Paragraph 3: the question itself, and which answer the writer would prefer, in one or two sentences.
@@ -47,7 +47,7 @@ export const writingTypeIds = Object.keys(writingTypes) as WritingType[];
 const RULES = `Write in plain, natural English, the way a careful person writes when they are a little busy. Give the piece and nothing else: no notes and no markdown.
 
 - The notes are your only source. Every date, number, skill, event and claim about a person, their work or the employer must be in them.
-- Use every fact in the notes, and keep the writer's own words and phrases wherever they work. You are putting their notes in order, not improving them.
+- Use every fact in the notes, and keep the writer's own words and phrases wherever they work. Still, turn the notes into a finished piece with every part asked for below. Never paste them back as they are.
 - Add nothing that is not in the notes: no lessons learned, no skills it proves, no general remarks. If the notes run out, stop, even if the piece is short.
 - Start with the point. No scene-setting and no "I hope this email finds you well".
 - Mix very short sentences with long, loose ones. Let paragraphs differ in length. Contractions are fine.

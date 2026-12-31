@@ -1,6 +1,6 @@
 # Tellmark
 
-Tellmark checks an email, cover letter, research paper or article for signs of AI writing. It runs in your browser, so the text is never uploaded.
+Tellmark checks an email, cover letter, research paper or article for signs of AI writing. It can also turn your notes into an email, cover letter or essay in plain, natural English. Checking runs in your browser, so the text you check is never uploaded.
 
 **[Open the live site](https://akram-sakib.github.io/ai-detection/)**
 
@@ -11,6 +11,7 @@ Tellmark checks an email, cover letter, research paper or article for signs of A
 - **A score for the whole text**: likely AI, likely human, or can't tell.
 - **Highlighted passages**, so you can see which parts read like AI.
 - **Writing patterns** a reader may notice, such as stock phrases, with a tip for each.
+- **Write**: turns your notes into a draft, scores it straight away and lets you edit it. The prompt can be copied into any other chatbot.
 - **Examples** by people and by AI, to copy or open in the checker.
 - **History** of your last 30 checks, kept in your browser.
 - Opens `.txt`, `.md` and `.docx` files, and prints a report or saves it as PDF.
@@ -30,6 +31,10 @@ Tellmark checks an email, cover letter, research paper or article for signs of A
 | 75% and up | Likely AI    |
 | 25% to 74% | Can't tell   |
 | Under 25%  | Likely human |
+
+### How writing works
+
+The Write page sends your notes and a [prompt](src/features/writer/lib/prompt.ts) to [Pollinations](https://pollinations.ai), a free outside service, so leave out anything private. The prompt keeps your own words and facts, and bans padding and stock phrases. The service allows about one draft every 45 seconds.
 
 ## How accurate it is
 
@@ -70,9 +75,10 @@ Then open http://localhost:3000. The first run downloads the model (81 MB) into 
 
 ```
 src/
-  app/                 Routes: / (checker), /examples, /history, /guide
+  app/                 Routes: / (checker), /write, /examples, /history, /guide
   features/
     checker/           Detection engine, web worker, editor and report
+    writer/            Notes to draft, the prompt and its page
     examples/          Human and AI texts to try
     history/           Saved checks (local storage)
     guide/             How to read a score, writing tips
@@ -82,7 +88,7 @@ scripts/               Model download
 docs/                  Detection method and test results
 ```
 
-Built with Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4, Radix UI, Zustand, ONNX Runtime Web and Vitest. There is no server and no database.
+Built with Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4, Radix UI, Zustand, ONNX Runtime Web and Vitest. There is no server of our own and no database.
 
 ## Deployment
 
